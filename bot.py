@@ -33,12 +33,16 @@ def tg_call(method: str, payload: dict | None = None, query: dict | None = None,
 
 
 def send_start_menu(chat_id: int, first_name: str = "") -> None:
-    name_part = f" {first_name}" if first_name else ""
+    greeting = f"សួស្តី {first_name} 🇨🇳" if first_name else "សួស្តី 🇨🇳"
     text = (
-        f"សួស្តី{name_part}! 🇨🇳\n\n"
-        "សូមស្វាគមន៍មកកាន់កម្មវិធី **រៀនភាសាចិន** (Mini App)\n"
-        "ចុចប៊ូតុងខាងក្រោមដើម្បីបើកកម្មវិធីរៀនពាក្យ សន្ទនាប្រចាំថ្ងៃ "
-        "ហាត់និយាយ & ដាក់ពិន្ទុ ស្រៈ-ព្យញ្ជនៈ តុងទាំង ៤ និងលំហាត់៖"
+        f"{greeting}\n"
+        "━━━━━━━━━━━━━━\n"
+        "📚 **រៀនភាសាចិន (Mini App)**\n"
+        "• ពាក្យ & សន្ទនាប្រចាំថ្ងៃ\n"
+        "• ហាត់និយាយ & ដាក់ពិន្ទុ\n"
+        "• ស្រៈ-ព្យញ្ជនៈ & តុងទាំង ៤\n"
+        "━━━━━━━━━━━━━━\n"
+        "ចុចប៊ូតុងខាងក្រោមដើម្បីចាប់ផ្តើម៖"
     )
 
     payload = {
@@ -49,13 +53,13 @@ def send_start_menu(chat_id: int, first_name: str = "") -> None:
             "inline_keyboard": [
                 [
                     {
-                        "text": "🇨🇳 បើកកម្មវិធី រៀនភាសាចិន",
+                        "text": "🚀 បើកកម្មវិធី រៀនភាសាចិន",
                         "web_app": {"url": APP_URL},
                     }
                 ],
                 [
                     {
-                        "text": "ℹ️ របៀបប្រើ & សំឡេង",
+                        "text": "🎧 ជំនួយសំឡេង & មីក្រូហ្វូន",
                         "callback_data": "help_info",
                     }
                 ],
@@ -76,10 +80,11 @@ def answer_callback_help(callback_query_id: str, chat_id: int) -> None:
         pass
 
     help_text = (
-        "📌 **គន្លឹះប្រើប្រាស់ Mini App រៀនភាសាចិន**\n"
-        "• ចុចប៊ូតុង **🇨🇳 បើកកម្មវិធី រៀនភាសាចិន** ដើម្បីចូលរៀនភ្លាមៗ។\n"
-        "• ក្នុងផ្ទាំង **ហាត់និយាយ** ចុចមីក្រូហ្វូន ហើយអនុញ្ញាតសិទ្ធិ Microphone (Allow) ដើម្បីចាប់សំឡេង និងដាក់ពិន្ទុ។\n"
-        "• ប្រើ `/start` ម្តងទៀតគ្រប់ពេលដើម្បីបង្ហាញប៊ូតុង Mini App។"
+        "🎧 **ជំនួយសំឡេង & មីក្រូហ្វូន**\n"
+        "━━━━━━━━━━━━━━\n"
+        "1. ចុច **បើកកម្មវិធី** ដើម្បីចូលរៀន\n"
+        "2. ចុច **Allow** ពេលសួរសិទ្ធិ Microphone\n"
+        "3. វាយ `/start` ដើម្បីបង្ហាញម៉ឺនុយម្តងទៀត"
     )
     tg_call(
         "sendMessage",
@@ -91,7 +96,7 @@ def answer_callback_help(callback_query_id: str, chat_id: int) -> None:
                 "inline_keyboard": [
                     [
                         {
-                            "text": "🇨🇳 បើក Mini App ឥឡូវនេះ",
+                            "text": "🚀 បើកកម្មវិធី រៀនភាសាចិន",
                             "web_app": {"url": APP_URL},
                         }
                     ]
