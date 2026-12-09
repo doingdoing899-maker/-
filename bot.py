@@ -6,12 +6,17 @@ import urllib.parse
 import urllib.request
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
-APP_URL = os.environ.get("APP_URL", "https://doingdoing899-maker.github.io/learn-chinese/").strip()
+APP_URL = os.environ.get("APP_URL", "https://doingdoing899-maker.github.io/-/").strip()
 
 API_BASE = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
 
-def tg_call(method: str, payload: dict | None = None, query: dict | None = None, timeout: int = 35) -> dict:
+def tg_call(
+    method: str,
+    payload: dict | None = None,
+    query: dict | None = None,
+    timeout: int = 35,
+) -> dict:
     url = f"{API_BASE}/{method}"
     if query:
         url = f"{url}?{urllib.parse.urlencode(query)}"
@@ -116,7 +121,11 @@ def clear_webhook_if_needed() -> None:
 
 def run_polling() -> None:
     if not BOT_TOKEN:
-        print("ERROR: BOT_TOKEN environment variable is missing.", file=sys.stderr, flush=True)
+        print(
+            "ERROR: BOT_TOKEN environment variable is missing.",
+            file=sys.stderr,
+            flush=True,
+        )
         sys.exit(1)
 
     if not APP_URL.startswith("https://"):
