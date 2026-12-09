@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>តោះរៀនចិន • Mini App</title>
+  <title>តោះរៀនចិន • 180 Words & Quiz</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #131a2b;
-      --border: #26324d;
+      --bg: #090d16;
+      --card: #121929;
+      --card-2: #182236;
+      --border: #25334f;
       --primary: #f59e0b;
       --primary-2: #ef4444;
       --accent: #38bdf8;
+      --success: #22c55e;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -25,38 +27,56 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #182238 0%, var(--bg) 65%);
+      background: radial-gradient(circle at top, #172238 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 14px 32px;
+      padding: 14px 12px 36px;
     }
 
     .container {
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== AUTH ===== */
     .auth-card {
-      background: linear-gradient(160deg, #161f33 0%, #0f1524 100%);
+      background: linear-gradient(160deg, #151e32 0%, #0d1320 100%);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 22px 18px;
+      padding: 20px 16px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      margin-top: 10px;
+      margin-top: 8px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.36);
       color: #fbbf24;
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 12px;
+    }
+
+    .auto-pill {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
     }
 
     .auth-title {
@@ -71,52 +91,38 @@
     .auth-sub {
       color: var(--muted);
       font-size: 13px;
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-
-    .auto-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      color: #86efac;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      padding: 4px 10px;
-      border-radius: 999px;
       margin-bottom: 14px;
+      line-height: 1.5;
     }
 
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: #0b101d;
+      background: #0a0f1c;
       padding: 4px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .auth-tab {
       padding: 9px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      border-radius: 9px;
       border: none;
+      border-radius: 9px;
       background: transparent;
       color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .auth-tab.active {
       background: linear-gradient(135deg, var(--primary), #d97706);
-      color: #0b0f19;
+      color: #090d16;
     }
 
     .form-group {
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
     .form-label {
@@ -124,15 +130,15 @@
       font-size: 13px;
       font-weight: 600;
       color: #e2e8f0;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .form-input {
       width: 100%;
-      background: #0b101d;
+      background: #0a0f1c;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       color: var(--text);
       font-size: 14px;
       outline: none;
@@ -140,7 +146,6 @@
 
     .form-input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
     }
 
     .gender-grid {
@@ -157,9 +162,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 10px 6px;
-      background: #0b101d;
+      gap: 4px;
+      padding: 9px 6px;
+      background: #0a0f1c;
       border: 1px solid var(--border);
       border-radius: 12px;
       font-size: 13px;
@@ -175,7 +180,7 @@
     }
 
     .error-msg {
-      background: rgba(239, 68, 68, 0.14);
+      background: rgba(239, 68, 68, 0.15);
       border: 1px solid rgba(239, 68, 68, 0.4);
       color: #fca5a5;
       font-size: 12.5px;
@@ -195,14 +200,10 @@
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(239, 68, 68, 0.3);
-      margin-top: 4px;
+      box-shadow: 0 10px 22px rgba(239, 68, 68, 0.28);
     }
 
-    .hidden {
-      display: none !important;
-    }
-
+    /* ===== TOP BAR & MAIN NAV ===== */
     .top-bar {
       display: flex;
       align-items: center;
@@ -211,7 +212,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 12px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .user-info h2 {
@@ -237,91 +238,224 @@
       cursor: pointer;
     }
 
-    .cat-tabs {
-      display: flex;
+    .main-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .nav-btn {
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .section-tabs {
+      display: flex;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
-    .cat-tabs::-webkit-scrollbar {
+    .section-tabs::-webkit-scrollbar {
       display: none;
     }
 
-    .cat-btn {
+    .sec-btn {
       white-space: nowrap;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .cat-btn.active {
+    .sec-btn.active {
       background: linear-gradient(135deg, var(--primary), #d97706);
-      color: #0b0f19;
+      color: #090d16;
       border-color: transparent;
     }
 
-    .lesson-card {
+    .search-box {
+      width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px;
-      margin-bottom: 12px;
+      border-radius: 13px;
+      padding: 10px 13px;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      margin-bottom: 10px;
     }
 
-    .lesson-top {
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .stats-strip {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 4px 8px;
+    }
+
+    .word-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 9px;
+    }
+
+    .word-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
     }
 
-    .zh-word {
-      font-size: 24px;
+    .zh-text {
+      font-size: 21px;
       font-weight: 800;
       color: #fff;
     }
 
-    .pinyin {
-      font-size: 14px;
+    .pinyin-text {
+      font-size: 13px;
       color: var(--accent);
       font-weight: 600;
       margin-top: 2px;
     }
 
-    .kh-meaning {
-      font-size: 14px;
+    .kh-text {
+      font-size: 13.5px;
       color: #e2e8f0;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
     }
 
     .speak-btn {
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: #7dd3fc;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 13px;
+      border-radius: 11px;
+      padding: 7px 11px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ===== QUIZ ===== */
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 15px;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .score-pill {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .quiz-question {
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      color: #fde68a;
+      margin: 8px 0 4px;
+    }
+
+    .quiz-sub {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .option-btn.correct {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: var(--success);
+      color: #bbf7d0;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: var(--primary-2);
+      color: #fecaca;
+    }
+
+    .next-quiz-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), #d97706);
+      color: #090d16;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- CREATE ACCOUNT / LOGIN -->
     <div id="authScreen" class="auth-card">
-      <div class="brand-badge">🇨🇳 តោះរៀនចិន • MINI APP</div>
-      <div class="auto-pill">💾 Save Auto ដំណើរការស្វ័យប្រវត្តិ</div>
+      <div class="badge-row">
+        <span class="brand-badge">🇨🇳 តោះរៀនចិន • 180 ពាក្យ</span>
+        <span class="auto-pill">💾 Save Auto</span>
+      </div>
       <h1 class="auth-title" id="authHeading">Create Account</h1>
-      <p class="auth-sub" id="authSubtitle">បង្កើតគណនីម្តងគត់ លើកក្រោយបើកមកនឹងចូលផ្ទាំងមេរៀនដោយស្វ័យប្រវត្តិ។</p>
+      <p class="auth-sub" id="authSubtitle">បង្កើតគណនីម្តងគត់ លើកក្រោយបើកមកនឹងចូលផ្ទាំងមេរៀន ១៨០ ពាក្យ និងលំហាត់ដោយស្វ័យប្រវត្តិ។</p>
 
       <div class="auth-tabs">
         <button type="button" class="auth-tab active" id="tabRegister" onclick="switchAuthMode('register')">បង្កើតគណនី</button>
@@ -333,13 +467,13 @@
       <form id="authForm" onsubmit="handleAuthSubmit(event)">
         <div class="form-group">
           <label class="form-label" for="usernameInput">Username</label>
-          <input class="form-input" id="usernameInput" type="text" placeholder="ឧ. Zee_168" oninput="autoDraftSave()" required />
+          <input class="form-input" id="usernameInput" type="text" placeholder="ឧ. Zee168" oninput="autoDraftSave()" required />
         </div>
 
         <div id="registerFields">
           <div class="form-group">
             <label class="form-label" for="ageInput">អាយុ</label>
-            <input class="form-input" id="ageInput" type="number" min="5" max="100" placeholder="ឧ. 18" oninput="autoDraftSave()" />
+            <input class="form-input" id="ageInput" type="number" min="5" max="100" placeholder="ឧ. 22" oninput="autoDraftSave()" />
           </div>
 
           <div class="form-group">
@@ -370,7 +504,8 @@
       </form>
     </div>
 
-    <div id="lessonScreen" class="hidden">
+    <!-- MAIN APP -->
+    <div id="appScreen" class="hidden">
       <div class="top-bar">
         <div class="user-info">
           <h2 id="displayUser">សួស្តី!</h2>
@@ -379,13 +514,39 @@
         <button type="button" class="logout-btn" onclick="logoutUser()">ចាកចេញ</button>
       </div>
 
-      <div class="cat-tabs">
-        <button type="button" class="cat-btn active" onclick="filterLessons('daily', this)">💬 សន្ទនាប្រចាំថ្ងៃ</button>
-        <button type="button" class="cat-btn" onclick="filterLessons('tones', this)">🎵 តុងទាំង ៤</button>
-        <button type="button" class="cat-btn" onclick="filterLessons('words', this)">📚 ពាក្យសំខាន់ៗ</button>
+      <div class="main-nav">
+        <button type="button" class="nav-btn active" id="navLessons" onclick="switchMainTab('lessons')">📚 មេរៀន (180 ពាក្យ)</button>
+        <button type="button" class="nav-btn" id="navQuiz" onclick="switchMainTab('quiz')">📝 លំហាត់ & ពិន្ទុ</button>
       </div>
 
-      <div id="lessonList"></div>
+      <!-- LESSONS VIEW -->
+      <div id="lessonsView">
+        <div class="section-tabs" id="sectionTabs"></div>
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 ស្វែងរកពាក្យចិន, ភីនអ៊ីន, ឬអត្ថន័យខ្មែរ..." oninput="renderWords()" />
+        <div class="stats-strip">
+          <span id="totalWordsBadge">សរុប: 180 ពាក្យ</span>
+          <span id="filteredCountBadge">កំពុងបង្ហាញ: 0</span>
+        </div>
+        <div id="wordsContainer"></div>
+      </div>
+
+      <!-- QUIZ VIEW -->
+      <div id="quizView" class="hidden">
+        <div class="quiz-card">
+          <div class="quiz-header">
+            <span id="quizCounter">លំហាត់ទី ១</span>
+            <span class="score-pill" id="quizScore">ពិន្ទុ: 0</span>
+          </div>
+          <div class="quiz-question" id="quizZh">你好</div>
+          <div class="quiz-sub" id="quizPy">Nǐ hǎo</div>
+          <div style="text-align:center; margin-bottom:12px;">
+            <button type="button" class="speak-btn" id="quizSpeakBtn">🔊 ស្តាប់សំឡេង</button>
+          </div>
+          <div id="quizOptions"></div>
+          <div id="quizFeedback" style="font-size:13px; margin-top:6px; min-height:20px;"></div>
+          <button type="button" class="next-quiz-btn hidden" id="nextQuizBtn" onclick="nextQuestion()">➡️ លំហាត់បន្ទាប់</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -396,41 +557,242 @@
       tg.expand();
     }
 
-    const STORAGE_USER_KEY = "tosreanchin_account_v2";
-    const STORAGE_SESSION_KEY = "tosreanchin_logged_in_v2";
-    const STORAGE_DRAFT_KEY = "tosreanchin_draft_v2";
+    const STORAGE_USER_KEY = "tosreanchin_user_180_v1";
+    const STORAGE_SESSION_KEY = "tosreanchin_session_180_v1";
+    const STORAGE_DRAFT_KEY = "tosreanchin_draft_180_v1";
     let authMode = "register";
 
-    const LESSONS = [
-      { cat: "daily", zh: "你好！", py: "Nǐ hǎo!", kh: "សួស្តី!" },
-      { cat: "daily", zh: "谢谢你", py: "Xièxie nǐ", kh: "អរគុណអ្នក" },
-      { cat: "daily", zh: "怎么了？", py: "Zěnme le?", kh: "មានរឿងអ្វីមែនទេ? / កើតអី?" },
-      { cat: "daily", zh: "加油！", py: "Jiāyóu!", kh: "ប្រឹងឡើង! / ស៊ូៗ!" },
-      { cat: "daily", zh: "差不多", py: "Chàbuduō", kh: "ប្រហែលៗ / សឹងតែដូចគ្នា" },
-      { cat: "tones", zh: "妈 (តុងទី ១)", py: "mā (សំឡេងខ្ពស់ស្មើ)", kh: "ម្តាយ" },
-      { cat: "tones", zh: "麻 (តុងទី ២)", py: "má (សំឡេងឡើងខ្ពស់)", kh: "ស្ពឹក / ធ្មៃ" },
-      { cat: "tones", zh: "马 (តុងទី ៣)", py: "mǎ (សំឡេងចុះរួចឡើង)", kh: "សេះ" },
-      { cat: "tones", zh: "骂 (តុងទី ៤)", py: "mà (សំឡេងសង្កត់ចុះខ្លាំង)", kh: "ជេរ / ស្តីបន្ទោស" },
-      { cat: "words", zh: "学习中文", py: "Xuéxí Zhōngwén", kh: "រៀនភាសាចិន" },
-      { cat: "words", zh: "多少钱？", py: "Duōshao qián?", kh: "តម្លៃប៉ុន្មាន?" },
-      { cat: "words", zh: "我明白了", py: "Wǒ míngbai le", kh: "ខ្ញុំយល់ហើយ" }
+    const SECTIONS = [
+      { id: "all", label: "🌟 ទាំងអស់ (180)" },
+      { id: "daily", label: "💬 សន្ទនាប្រចាំថ្ងៃ (30)" },
+      { id: "tones", label: "🎵 តុង & សំឡេង (20)" },
+      { id: "core", label: "📚 ពាក្យសំខាន់ៗ (30)" },
+      { id: "time", label: "⏰ លេខ & ពេលវេលា (25)" },
+      { id: "food", label: "🍜 ម្ហូប & ទិញទំនិញ (25)" },
+      { id: "travel", label: "🚕 ធ្វើដំណើរ & ទិសដៅ (25)" },
+      { id: "work", label: "💼 អារម្មណ៍ & ការងារ (25)" }
     ];
 
-    function saveDataBoth(key, valueStr) {
-      localStorage.setItem(key, valueStr);
+    const RAW_DATA = {
+      daily: [
+        ["你好", "nǐ hǎo", "សួស្តី"],
+        ["您好", "nín hǎo", "សួស្តី (គួរសម / ចាស់ទុំ)"],
+        ["你好吗", "nǐ hǎo ma", "តើអ្នកសុខសប្បាយទេ?"],
+        ["我很好", "wǒ hěn hǎo", "ខ្ញុំសុខសប្បាយល្អ"],
+        ["谢谢", "xièxie", "អរគុណ"],
+        ["谢谢你", "xièxie nǐ", "អរគុណអ្នក"],
+        ["不客气", "bú kèqi", "កុំក្រែងចិត្ត / មិនអីទេ"],
+        ["对不起", "duìbuqǐ", "សុំទោស"],
+        ["没关系", "méi guānxi", "មិនអីទេ / កុំបារម្ភ"],
+        ["再见", "zàijiàn", "លាហើយ / ជួបគ្នាវិញ"],
+        ["明天见", "míngtiān jiàn", "ជួបគ្នាថ្ងៃស្អែក"],
+        ["晚安", "wǎn'ān", "រាត្រីសួស្តី"],
+        ["早上好", "zǎoshang hǎo", "អរុណសួស្តី"],
+        ["下午好", "xiàwǔ hǎo", "រសៀលសួស្តី"],
+        ["请问", "qǐngwèn", "សូមសួរ немного"],
+        ["请进", "qǐng jìn", "សូមអញ្ជើញចូល"],
+        ["请坐", "qǐng zuò", "សូមអញ្ជើញអង្គុយ"],
+        ["等一下", "děng yíxià", "រង់ចាំបន្តិច"],
+        ["怎么了", "zěnme le", "មានរឿងអ្វី? / កើតអី?"],
+        ["为什么", "wèishénme", "ហេតុអ្វី?"],
+        ["真的吗", "zhēnde ma", "ពិតមែនទេ?"],
+        ["太好了", "tài hǎo le", "ល្អខ្លាំងណាស់!"],
+        ["加油", "jiāyóu", "ប្រឹងឡើង! / ស៊ូៗ!"],
+        ["差不多", "chàbuduō", "ប្រហែលៗ / សឹងតែដូចគ្នា"],
+        ["可以", "kěyǐ", "បាន / អាច"],
+        ["不可以", "bù kěyǐ", "មិនបាន / មិនអាច"],
+        ["没问题", "méi wèntí", "គ្មានបញ្ហា"],
+        ["祝你好运", "zhù nǐ hǎo yùn", "ជូនពរឱ្យសំណាងល្អ"],
+        ["欢迎", "huānyíng", "ស្វាគមន៍"],
+        ["保重", "bǎozhòng", "ថែរក្សាសុខភាពផង"]
+      ],
+      tones: [
+        ["妈 (តុង ១)", "mā", "ម្តាយ (តុងទី ១ ខ្ពស់ស្មើ)"],
+        ["麻 (តុង ២)", "má", "ស្ពឹក / ធ្មៃ (តុងទី ២ ឡើង)"],
+        ["马 (តុង ៣)", "mǎ", "សេះ (តុងទី ៣ ចុះ-ឡើង)"],
+        ["骂 (តុង ៤)", "mà", "ជេរ / ស្តី (តុងទី ៤ សង្កត់ចុះ)"],
+        ["啊 (តុង ៥)", "a", "អ្ហាះ (តុងស្រាល / តុងទី ៥)"],
+        ["八", "bā", "ប្រាំបី (៨)"],
+        ["爸", "bà", "ប៉ា"],
+        ["波", "bō", "រលក / សំឡេង p-"],
+        ["坡", "pō", "ជម្រាលភ្នំ"],
+        ["摸", "mō", "ស្ទាប / ប៉ះ"],
+        ["佛", "fó", "ព្រះពុទ្ធ"],
+        ["得", "dé", "ទទួលបាន"],
+        ["特", "tè", "ពិសេស"],
+        ["乐", "lè", "រីករាយ"],
+        ["哥", "gē", "បងប្រុស / ច្រៀង"],
+        ["喝", "hē", "ផឹក"],
+        ["鸡", "jī", "មាន់"],
+        ["七", "qī", "ប្រាំពីរ (៧)"],
+        ["西", "xī", "ទិសខាងលិច"],
+        ["声调", "shēngdiào", "តុងសំឡេង"]
+      ],
+      core: [
+        ["我", "wǒ", "ខ្ញុំ"],
+        ["你", "nǐ", "អ្នក / ឯង"],
+        ["他", "tā", "គាត់ (ប្រុស)"],
+        ["她", "tā", "គាត់ (ស្រី)"],
+        ["它", "tā", "វា (សត្វ / វត្ថុ)"],
+        ["我们", "wǒmen", "ពួកយើង"],
+        ["你们", "nǐmen", "ពួកអ្នក"],
+        ["他们", "tāmen", "ពួកគាត់"],
+        ["这", "zhè", "នេះ"],
+        ["那", "nà", "នោះ"],
+        ["谁", "shéi", "នរណា"],
+        ["什么", "shénme", "អ្វី"],
+        ["哪里", "nǎlǐ", "ទីណា"],
+        ["几", "jǐ", "ប៉ុន្មាន (ចំនួនតិច)"],
+        ["多少", "duōshao", "ប៉ុន្មាន (ចំនួនច្រើន/តម្លៃ)"],
+        ["是", "shì", "គឺ / មែន"],
+        ["不是", "bú shì", "មិនមែន"],
+        ["有", "yǒu", "មាន"],
+        ["没有", "méiyǒu", "គ្មាន / មិនទាន់មាន"],
+        ["想", "xiǎng", "ចង់ / គិត / នឹក"],
+        ["要", "yào", "ត្រូវការ / ចង់បាន"],
+        ["会", "huì", "ចេះ / នឹង"],
+        ["能", "néng", "អាច"],
+        ["知道", "zhīdào", "ដឹង"],
+        ["喜欢", "xǐhuan", "ចូលចិត្ត"],
+        ["爱", "ài", "ស្រឡាញ់"],
+        ["看", "kàn", "មើល"],
+        ["听", "tīng", "ស្តាប់"],
+        ["说", "shuō", "និយាយ"],
+        ["学", "xué", "រៀន"]
+      ],
+      time: [
+        ["一", "yī", "មួយ (១)"],
+        ["二", "èr", "ពីរ (២)"],
+        ["三", "sān", "បី (៣)"],
+        ["四", "sì", "បួន (៤)"],
+        ["五", "wǔ", "ប្រាំ (៥)"],
+        ["六", "liù", "ប្រាំមួយ (៦)"],
+        ["七", "qī", "ប្រាំពីរ (៧)"],
+        ["八", "bā", "ប្រាំបី (៨)"],
+        ["九", "jiǔ", "ប្រាំបួន (៩)"],
+        ["十", "shí", "ដប់ (១០)"],
+        ["百", "bǎi", "រយ (១០០)"],
+        ["千", "qiān", "ពាន់ (១,០០០)"],
+        ["万", "wàn", "ម៉ឺន (១០,០០០)"],
+        ["今天", "jīntiān", "ថ្ងៃនេះ"],
+        ["明天", "míngtiān", "ថ្ងៃស្អែក"],
+        ["昨天", "zuótiān", "ម្សិលមិញ"],
+        ["现在", "xiànzài", "ឥឡូវនេះ"],
+        ["时间", "shíjiān", "ពេលវេលា"],
+        ["点", "diǎn", "ម៉ោង (ឧ. 三点 = ម៉ោង ៣)"],
+        ["分", "fēn", "នាទី"],
+        ["星期", "xīngqī", "សប្តាហ៍ / ថ្ងៃ"],
+        ["月", "yuè", "ខែ"],
+        ["年", "nián", "ឆ្នាំ"],
+        ["早上", "zǎoshang", "ពេលព្រឹក"],
+        ["晚上", "wǎnshang", "ពេលយប់"]
+      ],
+      food: [
+        ["吃", "chī", "ញ៉ាំ / ហូប"],
+        ["喝", "hē", "ផឹក"],
+        ["水", "shuǐ", "ទឹក"],
+        ["茶", "chá", "តែ"],
+        ["咖啡", "kāfēi", "កាហ្វេ"],
+        ["米饭", "mǐfàn", "បាយ"],
+        ["面条", "miàntiáo", "គុយទាវ / មី"],
+        ["菜", "cài", "ម្ហូប / បន្លែ"],
+        ["肉", "ròu", "សាច់"],
+        ["鱼", "yú", "ត្រី"],
+        ["鸡肉", "jīròu", "សាច់មាន់"],
+        ["水果", "shuǐguǒ", "ផ្លែឈើ"],
+        ["苹果", "píngguǒ", "ផ្លែប៉ោម"],
+        ["好吃", "hǎochī", "ឆ្ងាញ់"],
+        ["好喝", "hǎohē", "ឆ្ងាញ់ (សម្រាប់ភេសជ្ជៈ)"],
+        ["饿了", "è le", "ឃ្លានហើយ"],
+        ["渴了", "kě le", "ស្រេកទឹកហើយ"],
+        ["买", "mǎi", "ទិញ"],
+        ["卖", "mài", "លក់"],
+        ["钱", "qián", "លុយ / ប្រាក់"],
+        ["多少钱", "duōshao qián", "ថ្លៃប៉ុន្មាន?"],
+        ["太贵了", "tài guì le", "ថ្លៃពេកហើយ"],
+        ["便宜", "piányi", "ថោក"],
+        ["商店", "shāngdiàn", "ហាង"],
+        ["结账", "jiézhàng", "គិតលុយ"]
+      ],
+      travel: [
+        ["去", "qù", "ទៅ"],
+        ["来", "lái", "មក"],
+        ["回", "huí", "ត្រឡប់"],
+        ["走", "zǒu", "ដើរ / ទៅ"],
+        ["坐", "zuò", "ជិះ / អង្គុយ"],
+        ["车", "chē", "ឡាន / យានជំនិះ"],
+        ["出租车", "chūzūchē", "តាក់ស៊ី"],
+        ["飞机", "fēijī", "យន្តហោះ"],
+        ["火车", "huǒchē", "រថភ្លើង"],
+        ["路", "lù", "ផ្លូវ"],
+        ["机场", "jīchǎng", "អាកាសយានដ្ឋាន"],
+        ["酒店", "jiǔdiàn", "សណ្ឋាគារ"],
+        ["家", "jiā", "ផ្ទះ / គ្រួសារ"],
+        ["学校", "xuéxiào", "សាលារៀន"],
+        ["医院", "yīyuàn", "មន្ទីរពេទ្យ"],
+        ["左", "zuǒ", "ឆ្វេង"],
+        ["右", "yòu", "ស្តាំ"],
+        ["前", "qián", "មុខ"],
+        ["后", "hòu", "ក្រោយ"],
+        ["里", "lǐ", "ខាងក្នុង"],
+        ["外", "wài", "ខាងក្រៅ"],
+        ["上", "shàng", "លើ / ឡើង"],
+        ["下", "xià", "ក្រោម / ចុះ"],
+        ["远", "yuǎn", "ឆ្ងាយ"],
+        ["近", "jìn", "ជិត"]
+      ],
+      work: [
+        ["高兴", "gāoxìng", "សប្បាយចិត្ត"],
+        ["开心", "kāixīn", "រីករាយ"],
+        ["累", "lèi", "នឿយហត់"],
+        ["忙", "máng", "រវល់"],
+        ["难过", "nánguò", "ពិបាកចិត្ត / សោកសៅ"],
+        ["生气", "shēngqì", "ខឹង"],
+        ["害怕", "hàipà", "ខ្លាច"],
+        ["担心", "dānxīn", "បារម្ភ"],
+        ["朋友", "péngyou", "មិត្តភក្តិ"],
+        ["家人", "jiārén", "សមាជិកគ្រួសារ"],
+        ["老师", "lǎoshī", "គ្រូបង្រៀន"],
+        ["学生", "xuésheng", "សិស្ស / និស្សិត"],
+        ["工作", "gōngzuò", "ធ្វើការ / ការងារ"],
+        ["公司", "gōngsī", "ក្រុមហ៊ុន"],
+        ["汉语", "Hànyǔ", "ភាសាចិន"],
+        ["中文", "Zhōngwén", "ភាសាចិន (អក្សរ/ភាសា)"],
+        ["柬埔寨语", "Jiǎnpǔzhà yǔ", "ភាសាខ្មែរ"],
+        ["名字", "míngzi", "ឈ្មោះ"],
+        ["电话", "diànhuà", "ទូរស័ព្ទ"],
+        ["手机", "shǒujī", "ទូរស័ព្ទដៃ"],
+        ["电脑", "diànnǎo", "កុំព្យូទ័រ"],
+        ["网络", "wǎngluò", "អ៊ីនធឺណិត / បណ្តាញ"],
+        ["帮忙", "bāngmáng", "ជួយ"],
+        ["重要", "zhòngyào", "សំខាន់"],
+        ["成功", "chénggōng", "ជោគជ័យ"]
+      ]
+    };
+
+    const ALL_WORDS = [];
+    Object.entries(RAW_DATA).forEach(([sec, arr]) => {
+      arr.forEach(([zh, py, kh]) => {
+        ALL_WORDS.push({ sec, zh, py, kh });
+      });
+    });
+
+    let activeSection = "all";
+    let quizScore = 0;
+    let quizIndex = 0;
+    let currentQuizItem = null;
+
+    function saveBoth(k, v) {
+      localStorage.setItem(k, v);
       if (tg && tg.CloudStorage && typeof tg.CloudStorage.setItem === "function") {
-        try {
-          tg.CloudStorage.setItem(key, valueStr, () => {});
-        } catch (_) {}
+        try { tg.CloudStorage.setItem(k, v, () => {}); } catch (_) {}
       }
     }
 
-    function removeDataBoth(key) {
-      localStorage.removeItem(key);
+    function removeBoth(k) {
+      localStorage.removeItem(k);
       if (tg && tg.CloudStorage && typeof tg.CloudStorage.removeItem === "function") {
-        try {
-          tg.CloudStorage.removeItem(key, () => {});
-        } catch (_) {}
+        try { tg.CloudStorage.removeItem(k, () => {}); } catch (_) {}
       }
     }
 
@@ -442,7 +804,7 @@
         gender: genderEl ? genderEl.value : "ប្រុស",
         password: document.getElementById("passwordInput").value
       };
-      saveDataBoth(STORAGE_DRAFT_KEY, JSON.stringify(draft));
+      saveBoth(STORAGE_DRAFT_KEY, JSON.stringify(draft));
     }
 
     function applyDraft(draft) {
@@ -451,21 +813,21 @@
       if (draft.age) document.getElementById("ageInput").value = draft.age;
       if (draft.password) document.getElementById("passwordInput").value = draft.password;
       if (draft.gender) {
-        const radio = document.querySelector(`input[name="gender"][value="${draft.gender}"]`);
-        if (radio) radio.checked = true;
+        const r = document.querySelector(`input[name="gender"][value="${draft.gender}"]`);
+        if (r) r.checked = true;
       }
     }
 
     function showError(msg) {
-      const box = document.getElementById("errorBox");
-      box.textContent = msg;
-      box.style.display = "block";
+      const b = document.getElementById("errorBox");
+      b.textContent = msg;
+      b.style.display = "block";
     }
 
     function clearError() {
-      const box = document.getElementById("errorBox");
-      box.style.display = "none";
-      box.textContent = "";
+      const b = document.getElementById("errorBox");
+      b.style.display = "none";
+      b.textContent = "";
     }
 
     function switchAuthMode(mode) {
@@ -484,61 +846,50 @@
     function handleAuthSubmit(e) {
       e.preventDefault();
       clearError();
-
       const username = document.getElementById("usernameInput").value.trim();
       const password = document.getElementById("passwordInput").value.trim();
 
-      if (username.length < 2) {
-        showError("សូមបញ្ចូល Username យ៉ាងតិច ២ តួអក្សរ!");
-        return;
-      }
-      if (password.length < 4) {
-        showError("សូមបញ្ចូល Password យ៉ាងតិច ៤ ខ្ទង់!");
-        return;
-      }
+      if (username.length < 2) return showError("សូមបញ្ចូល Username យ៉ាងតិច ២ តួអក្សរ!");
+      if (password.length < 4) return showError("សូមបញ្ចូល Password យ៉ាងតិច ៤ ខ្ទង់!");
 
       if (authMode === "register") {
         const age = document.getElementById("ageInput").value.trim();
         const genderEl = document.querySelector('input[name="gender"]:checked');
         const gender = genderEl ? genderEl.value : "ប្រុស";
-
         if (!age || Number(age) < 5 || Number(age) > 100) {
-          showError("សូមបញ្ចូលអាយុឱ្យបានត្រឹមត្រូវ (៥ – ១០០ ឆ្នាំ)!");
-          return;
+          return showError("សូមបញ្ចូលអាយុ (៥ – ១០០ ឆ្នាំ)!");
         }
-
         const userObj = { username, age, gender, password };
-        saveDataBoth(STORAGE_USER_KEY, JSON.stringify(userObj));
-        saveDataBoth(STORAGE_SESSION_KEY, "true");
-        removeDataBoth(STORAGE_DRAFT_KEY);
-        openLessons(userObj);
+        saveBoth(STORAGE_USER_KEY, JSON.stringify(userObj));
+        saveBoth(STORAGE_SESSION_KEY, "true");
+        removeBoth(STORAGE_DRAFT_KEY);
+        enterApp(userObj);
       } else {
         const savedRaw = localStorage.getItem(STORAGE_USER_KEY);
-        if (!savedRaw) {
-          showError("មិនទាន់មានគណនីទេ! សូមចុច 'បង្កើតគណនី' ជាមុនសិន។");
-          return;
-        }
+        if (!savedRaw) return showError("មិនទាន់មានគណនីទេ! សូមចុច 'បង្កើតគណនី'។");
         const savedUser = JSON.parse(savedRaw);
         if (savedUser.username.toLowerCase() !== username.toLowerCase() || savedUser.password !== password) {
-          showError("Username ឬ Password មិនត្រឹមត្រូវ!");
-          return;
+          return showError("Username ឬ Password មិនត្រឹមត្រូវ!");
         }
-        saveDataBoth(STORAGE_SESSION_KEY, "true");
-        openLessons(savedUser);
+        saveBoth(STORAGE_SESSION_KEY, "true");
+        enterApp(savedUser);
       }
     }
 
-    function openLessons(user) {
+    function enterApp(user) {
       document.getElementById("authScreen").classList.add("hidden");
-      document.getElementById("lessonScreen").classList.remove("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
       document.getElementById("displayUser").textContent = `សួស្តី ${user.username} 🇨🇳`;
       document.getElementById("displayMeta").textContent = `អាយុ: ${user.age} ឆ្នាំ • ភេទ: ${user.gender}`;
-      renderLessons("daily");
+      document.getElementById("totalWordsBadge").textContent = `សរុប: ${ALL_WORDS.length} ពាក្យ`;
+      renderSectionTabs();
+      renderWords();
+      loadQuizQuestion();
     }
 
     function logoutUser() {
-      removeDataBoth(STORAGE_SESSION_KEY);
-      document.getElementById("lessonScreen").classList.add("hidden");
+      removeBoth(STORAGE_SESSION_KEY);
+      document.getElementById("appScreen").classList.add("hidden");
       document.getElementById("authScreen").classList.remove("hidden");
       switchAuthMode("login");
       const savedRaw = localStorage.getItem(STORAGE_USER_KEY);
@@ -549,80 +900,154 @@
       }
     }
 
-    function filterLessons(cat, btn) {
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderLessons(cat);
+    function switchMainTab(tab) {
+      const isLessons = tab === "lessons";
+      document.getElementById("navLessons").classList.toggle("active", isLessons);
+      document.getElementById("navQuiz").classList.toggle("active", !isLessons);
+      document.getElementById("lessonsView").classList.toggle("hidden", !isLessons);
+      document.getElementById("quizView").classList.toggle("hidden", isLessons);
+    }
+
+    function renderSectionTabs() {
+      const box = document.getElementById("sectionTabs");
+      box.innerHTML = SECTIONS.map(s => `
+        <button type="button" class="sec-btn ${s.id === activeSection ? "active" : ""}" onclick="selectSection('${s.id}')">${s.label}</button>
+      `).join("");
+    }
+
+    function selectSection(secId) {
+      activeSection = secId;
+      renderSectionTabs();
+      renderWords();
     }
 
     function speakChinese(text) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const cleanText = text.replace(/\(.*?\)/g, "").trim();
-      const utter = new SpeechSynthesisUtterance(cleanText);
+      const clean = text.replace(/\(.*?\)/g, "").trim();
+      const utter = new SpeechSynthesisUtterance(clean);
       utter.lang = "zh-CN";
       utter.rate = 0.85;
       window.speechSynthesis.speak(utter);
     }
 
-    function renderLessons(cat) {
-      const list = document.getElementById("lessonList");
-      const items = LESSONS.filter(item => item.cat === cat);
-      list.innerHTML = items.map(item => `
-        <div class="lesson-card">
-          <div class="lesson-top">
+    function renderWords() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const list = ALL_WORDS.filter(item => {
+        const matchSec = activeSection === "all" || item.sec === activeSection;
+        const matchQ = !q ||
+          item.zh.toLowerCase().includes(q) ||
+          item.py.toLowerCase().includes(q) ||
+          item.kh.toLowerCase().includes(q);
+        return matchSec && matchQ;
+      });
+
+      document.getElementById("filteredCountBadge").textContent = `កំពុងបង្ហាញ: ${list.length}`;
+      const container = document.getElementById("wordsContainer");
+      if (!list.length) {
+        container.innerHTML = `<div class="word-card" style="text-align:center;color:#94a3b8;">រកមិនឃើញពាក្យដែលស្វែងរកទេ។</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="word-card">
+          <div class="word-top">
             <div>
-              <div class="zh-word">${item.zh}</div>
-              <div class="pinyin">${item.py}</div>
+              <div class="zh-text">${item.zh}</div>
+              <div class="pinyin-text">${item.py}</div>
             </div>
             <button type="button" class="speak-btn" onclick="speakChinese('${item.zh.replace(/'/g, "\\'")}')">🔊 ស្តាប់</button>
           </div>
-          <div class="kh-meaning">${item.kh}</div>
+          <div class="kh-text">${item.kh}</div>
         </div>
       `).join("");
     }
 
-    function tryAutoEnterFromString(savedRaw, isLoggedInStr) {
-      if (savedRaw && isLoggedInStr === "true") {
+    function loadQuizQuestion() {
+      quizIndex++;
+      document.getElementById("quizCounter").textContent = `លំហាត់ទី ${quizIndex}`;
+      document.getElementById("quizFeedback").textContent = "";
+      document.getElementById("nextQuizBtn").classList.add("hidden");
+
+      const target = ALL_WORDS[Math.floor(Math.random() * ALL_WORDS.length)];
+      currentQuizItem = target;
+
+      document.getElementById("quizZh").textContent = target.zh;
+      document.getElementById("quizPy").textContent = target.py;
+      document.getElementById("quizSpeakBtn").onclick = () => speakChinese(target.zh);
+
+      const pool = [target];
+      while (pool.length < 4) {
+        const cand = ALL_WORDS[Math.floor(Math.random() * ALL_WORDS.length)];
+        if (!pool.some(x => x.kh === cand.kh)) pool.push(cand);
+      }
+      pool.sort(() => Math.random() - 0.5);
+
+      const optsBox = document.getElementById("quizOptions");
+      optsBox.innerHTML = pool.map(opt => `
+        <button type="button" class="option-btn" onclick="checkQuizAnswer(this, '${opt.kh.replace(/'/g, "\\'")}')">${opt.kh}</button>
+      `).join("");
+    }
+
+    function checkQuizAnswer(btn, chosenKh) {
+      const allBtns = document.querySelectorAll("#quizOptions .option-btn");
+      allBtns.forEach(b => (b.disabled = true));
+
+      const fb = document.getElementById("quizFeedback");
+      if (chosenKh === currentQuizItem.kh) {
+        btn.classList.add("correct");
+        quizScore += 10;
+        document.getElementById("quizScore").textContent = `ពិន្ទុ: ${quizScore}`;
+        fb.style.color = "#86efac";
+        fb.textContent = `✅ ត្រឹមត្រូវ! ${currentQuizItem.zh} (${currentQuizItem.py}) = ${currentQuizItem.kh}`;
+      } else {
+        btn.classList.add("wrong");
+        allBtns.forEach(b => {
+          if (b.textContent === currentQuizItem.kh) b.classList.add("correct");
+        });
+        fb.style.color = "#fca5a5";
+        fb.textContent = `❌ មិនទាន់ត្រូវ! ចម្លើយត្រឹមត្រូវគឺ៖ ${currentQuizItem.kh}`;
+      }
+      document.getElementById("nextQuizBtn").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      loadQuizQuestion();
+    }
+
+    function tryAutoEnter(rawUser, rawSess) {
+      if (rawUser && rawSess === "true") {
         try {
-          openLessons(JSON.parse(savedRaw));
+          enterApp(JSON.parse(rawUser));
           return true;
         } catch (_) {}
       }
       return false;
     }
 
-    (function initApp() {
-      const localUser = localStorage.getItem(STORAGE_USER_KEY);
-      const localSession = localStorage.getItem(STORAGE_SESSION_KEY);
-      if (tryAutoEnterFromString(localUser, localSession)) return;
+    (function init() {
+      const localU = localStorage.getItem(STORAGE_USER_KEY);
+      const localS = localStorage.getItem(STORAGE_SESSION_KEY);
+      if (tryAutoEnter(localU, localS)) return;
 
       if (tg && tg.CloudStorage && typeof tg.CloudStorage.getItems === "function") {
         try {
-          tg.CloudStorage.getItems([STORAGE_USER_KEY, STORAGE_SESSION_KEY, STORAGE_DRAFT_KEY], (err, values) => {
-            if (!err && values) {
-              if (values[STORAGE_USER_KEY]) localStorage.setItem(STORAGE_USER_KEY, values[STORAGE_USER_KEY]);
-              if (values[STORAGE_SESSION_KEY]) localStorage.setItem(STORAGE_SESSION_KEY, values[STORAGE_SESSION_KEY]);
-              if (tryAutoEnterFromString(values[STORAGE_USER_KEY], values[STORAGE_SESSION_KEY])) return;
-
-              if (values[STORAGE_DRAFT_KEY]) {
-                applyDraft(JSON.parse(values[STORAGE_DRAFT_KEY]));
-              }
+          tg.CloudStorage.getItems([STORAGE_USER_KEY, STORAGE_SESSION_KEY, STORAGE_DRAFT_KEY], (err, vals) => {
+            if (!err && vals) {
+              if (vals[STORAGE_USER_KEY]) localStorage.setItem(STORAGE_USER_KEY, vals[STORAGE_USER_KEY]);
+              if (vals[STORAGE_SESSION_KEY]) localStorage.setItem(STORAGE_SESSION_KEY, vals[STORAGE_SESSION_KEY]);
+              if (tryAutoEnter(vals[STORAGE_USER_KEY], vals[STORAGE_SESSION_KEY])) return;
+              if (vals[STORAGE_DRAFT_KEY]) applyDraft(JSON.parse(vals[STORAGE_DRAFT_KEY]));
             }
           });
         } catch (_) {}
       }
 
-      const localDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
-      if (localDraft) {
-        try {
-          applyDraft(JSON.parse(localDraft));
-        } catch (_) {}
-      } else {
-        const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
-        if (tgUser && tgUser.username) {
-          document.getElementById("usernameInput").value = tgUser.username;
-        }
+      const localD = localStorage.getItem(STORAGE_DRAFT_KEY);
+      if (localD) {
+        try { applyDraft(JSON.parse(localD)); } catch (_) {}
+      } else if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.username) {
+        document.getElementById("usernameInput").value = tg.initDataUnsafe.user.username;
       }
       switchAuthMode("register");
     })();
